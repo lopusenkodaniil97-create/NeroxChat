@@ -1,22 +1,23 @@
-# NeroxChat
+# NeroxChat — STARSHIP edition
 
-Мобильный веб-мессенджер в тёмном неоновом стиле, подключённый к Supabase.
+Static web app for GitHub Pages. Includes the existing Supabase chat MVP plus the STARSHIP virtual wallet, promo redemption, gift catalog, sending gifts to friends, gift display in profiles, and transaction history.
 
-## В комплекте
-- `index.html` — приложение;
-- `assets/` — логотип и иконки;
-- `manifest.webmanifest` — метаданные для установки на главный экран;
-- `sw.js` — кэширование оболочки приложения для повторного открытия.
+## Deploy
 
-## Публикация на GitHub Pages
-Загрузи содержимое этой папки в корень репозитория (не создавай дополнительную вложенную папку), замени старый `index.html` и загрузи `assets`, `manifest.webmanifest`, `sw.js`. Затем проверь Settings → Pages → Deploy from a branch → `main` → `/ (root)`.
+Upload the **contents** of this folder to the root of your GitHub repository (not the enclosing `neroxchat_release` folder). Keep `index.html`, `assets/`, `manifest.webmanifest`, and `sw.js` together.
 
-## Supabase
-Frontend использует URL проекта и публичный publishable key. Не добавляй в браузер `service_role` или secret key.
+## Supabase setup
 
-Для входа сразу после регистрации выключи Authentication → Sign In / Providers → Email → Confirm email. Регистрация и вход используют email + пароль; ник отображается в профиле. Уникальный Nerox ID создаётся базой данных в профиле.
+The STARSHIP database migration has already been applied to the connected Supabase project `qzzrzuadrehfhevgsmgk`. The included `supabase_starship_migration.sql` is a reference copy; do not re-run it unless you know why.
 
-Восстановление пароля по-прежнему требует письма Supabase Auth. В этой версии используется стандартная ссылка восстановления, а не 24-часовой код. Без SMTP доставка писем ограничена и может временно не работать.
+Promo code `zolo` grants 300 virtual stars once per account. Gifts deduct the listed virtual-star price atomically on the server. No real-money payments are connected; the purchase option is intentionally informational only.
 
-## Проверки и ограничения
-JavaScript проверен на синтаксические ошибки, структура архива проверена. Реальный браузерный тест с двумя аккаунтами не выполнен. Перед публичным запуском проверь регистрацию, вход, поиск ID, заявки, создание чата и отправку сообщений двумя отдельными аккаунтами. Для защиты данных оставь включёнными RLS-политики Supabase и никогда не публикуй секретный ключ.
+## Test
+
+1. Sign in with an existing account.
+2. Open STARSHIP and redeem `zolo` once; balance should become 300.
+3. Add a second account as a friend.
+4. Choose that friend and send a gift. The recipient should see it in their profile.
+5. Redeeming `zolo` again on the same account must be rejected.
+
+The app has not yet been end-to-end tested in two separate browser accounts. Keep the Supabase publishable key in the frontend only; never put a service-role or secret key in this repository.
