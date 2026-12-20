@@ -1,5 +1,0 @@
--- This migration has already been applied to the connected NeroxChat Supabase project.
--- Kept here as a backup/reference for the friend request and chat flow.
--- The live migration grants authenticated table access, adds secure RPC functions
--- nerox_send_friend_request(text) and nerox_accept_friend_request(uuid), and enables
--- Realtime for friend_requests and conversations.
