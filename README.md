@@ -23,6 +23,11 @@ Promo code `zolo` grants 300 virtual stars once per account. Gifts deduct the li
 The app has not yet been end-to-end tested in two separate browser accounts. Keep the Supabase publishable key in the frontend only; never put a service-role or secret key in this repository.
 
 
-## Instant friend add update
+## Direct friends update
 
-The updated frontend uses the Supabase RPC `nerox_add_friend` to add both users mutually and create their shared conversation immediately (no pending request / acceptance step). Before deploying the updated `index.html`, run `instant_friends_migration.sql` once in Supabase SQL Editor. This is additive: it creates/replaces one function and does not drop tables or delete existing data. Existing friend-request and STARSHIP flows remain in the project.
+The updated frontend supports searching by Nerox ID or username and adding a person directly.
+The server creates an accepted friendship and a shared conversation without an approval step.
+
+Before deploying this update, run `nerox_direct_friends.sql` once in the Supabase SQL Editor.
+Then upload the contents of `neroxchat_release/` to the GitHub Pages repository, replacing
+the existing files with the updated versions. The existing project assets and features are retained.
